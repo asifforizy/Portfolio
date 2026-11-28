@@ -1,48 +1,46 @@
-import React, { useState, useRef } from "react";
-import { FaExternalLinkAlt } from "react-icons/fa";
 
+import React, { useState, useRef } from "react";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa"; 
 const projects = [
+    
     {
         id: 1,
-        title: "Goribs Shop",
-        category: "Personal · Laravel",
+        title: "Accesspath — Advanced Urban Accessibility & Mobility Platform",
+        category: "Personal · Next.js/Express.js/PostgreSQL",
         year: "2026",
-        image: "https://i.ibb.co/gFZfhTyz/composition-black-friday-elements-black-background.jpg",
-        link: "https://github.com/asifforizy/Goribs-Shop",
+        image: "https://i.ibb.co.com/XwFLQ64/Gemini-Generated-Image-rdq9awrdq9awrdq9.jpg",
+        liveLink: "https://accesspath-frontend.vercel.app/", 
+        githubLink: "https://github.com/asifforizy/AccessPATH",
     },
     {
         id: 2,
-        title: "RentNest",
+        title: "MiniCoders — AI-powered coding for little geniuses",
+        category: "Personal · Next.js/Express.js/PostgreSQL",
+        year: "2026",
+        image: "https://i.ibb.co.com/KpfYZT2t/Gemini-Generated-Image-elsyn3elsyn3elsy.jpg",
+        liveLink: "https://mini-coders-client.vercel.app/", 
+        githubLink: "https://github.com/asifforizy/MiniCoders",
+    },
+
+    {
+        id: 3,
+        title: "RentNest — Rent property with ease",
         category: "Fullstack · Express.js/Next.js",
         year: "2026",
         image: "https://i.ibb.co/BVm5mXgm/Screenshot-2026-08-07-105531.png",
-        link: "https://rentnest-frontend-xi.vercel.app/",
+        liveLink: "https://rentnest-frontend-xi.vercel.app/",
+        githubLink: "https://github.com/asifforizy/RentNest-Frontend", 
     },
     {
-        id: 3,
-        title: "Wanderly",
+        id: 4,
+        title: "Wanderly — Travel Destination Explorer",
         category: "Wanderly — Travel Destination Explorer",
         year: "2026",
         image: "https://i.ibb.co/TMcPxFWc/Wanderly-Travel-Website-Device-Mockup.png",
-        link: "https://wanderly-client-gules.vercel.app/",
+        liveLink: "https://wanderly-client-gules.vercel.app/", 
+        githubLink: "https://github.com/asifforizy/Wanderly", 
     },
-    
-    {
-        id: 4,
-        title: "DevPulse",
-        category: "Backend · Express.js/Typescript",
-        year: "2026",
-        image: "https://i.ibb.co/Rx5RXLj/Screenshot-2026-07-02-192926.png",
-        link: "https://github.com/asifforizy/DevPulse",
-    },
-    {
-        id: 5,
-        title: "WarmPaws",
-        category: "Personal · React",
-        year: "2026",
-        image: "https://i.ibb.co/KzDGy10x/Screenshot-2026-07-02-191816.png",
-        link: "https://warmpawsxauth.web.app/",
-    },
+
 ];
 
 const Projects = () => {
@@ -74,7 +72,6 @@ const Projects = () => {
 
                     <h2 className="text-3xl lg:text-5xl font-bold leading-tight tracking-tight">
                         Selected <span className="text-white/40">Projects</span>
-
                     </h2>
 
                     <p className="mt-4 text-gray-400 max-w-lg">
@@ -89,22 +86,20 @@ const Projects = () => {
                     className="relative border-t border-white/10"
                 >
                     {projects.map((project) => (
-                        <a
+                        <div 
                             key={project.id}
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             onMouseEnter={() => setActiveProject(project.id)}
                             onMouseLeave={() => setActiveProject(null)}
                             className="
-                group
-                relative
-                flex items-center justify-between
-                py-8 lg:py-10
-                border-b border-white/10
-                transition-colors duration-300
-                hover:border-white/20
-              "
+                                group
+                                relative
+                                flex items-center justify-between
+                                gap-4
+                                py-8 lg:py-10
+                                border-b border-white/10
+                                transition-colors duration-300
+                                hover:border-white/20
+                            "
                         >
                             {/* Index */}
                             <span className="hidden sm:block text-sm font-mono text-gray-600 w-12 shrink-0 transition-colors duration-300 group-hover:text-sky-400">
@@ -115,13 +110,13 @@ const Projects = () => {
                             <div className="flex-1 min-w-0">
                                 <h3
                                     className="
-                    text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight
-                    text-white/70
-                    transition-all duration-300
-                    group-hover:text-white
-                    group-hover:translate-x-3
-                    truncate
-                  "
+                                        text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight
+                                        text-white/70
+                                        transition-all duration-300
+                                        group-hover:text-white
+                                        group-hover:translate-x-3
+                                        truncate
+                                    "
                                 >
                                     {project.title}
                                 </h3>
@@ -130,50 +125,82 @@ const Projects = () => {
                                 </p>
                             </div>
 
-                            {/* Year + arrow */}
-                            <div className="flex items-center gap-4 sm:gap-8 shrink-0 pl-4">
+                          
+                            <div className="flex items-center gap-3 sm:gap-6 shrink-0">
                                 <span className="hidden sm:block text-sm text-gray-600 font-mono transition-colors duration-300 group-hover:text-gray-300">
                                     {project.year}
                                 </span>
-                                <span
-                                    className="
-                    w-10 h-10 sm:w-12 sm:h-12
-                    rounded-full
-                    border border-white/10
-                    bg-white/[0.04]
-                    backdrop-blur-xl
-                    flex items-center justify-center
-                    text-gray-500
-                    transition-all duration-300
-                    group-hover:border-sky-400/50
-                    group-hover:bg-sky-400/10
-                    group-hover:text-sky-400
-                    group-hover:rotate-45
-                  "
-                                >
-                                    <FaExternalLinkAlt size={14} />
-                                </span>
+
+                                {project.liveLink && ( 
+                                    <a
+                                        href={project.liveLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`View ${project.title} live`}
+                                        className="
+                                            flex items-center gap-2
+                                            px-3 py-2 sm:px-4 sm:py-3
+                                            rounded-full
+                                            border border-white/10
+                                            bg-white/[0.04]
+                                            text-gray-400
+                                            text-sm
+                                            transition-all duration-300
+                                            hover:border-sky-400/50
+                                            hover:bg-sky-400/10
+                                            hover:text-sky-400
+                                        "
+                                    >
+                                        <FaExternalLinkAlt size={13} />
+                                        <span className="hidden sm:inline">Live</span>
+                                    </a>
+                                )}
+
+                                {project.githubLink && ( // 🔴 CHANGED: Show GitHub link only when available
+                                    <a
+                                        href={project.githubLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`View ${project.title} GitHub repository`}
+                                        className="
+                                            flex items-center gap-2
+                                            px-3 py-2 sm:px-4 sm:py-3
+                                            rounded-full
+                                            border border-white/10
+                                            bg-white/[0.04]
+                                            text-gray-400
+                                            text-sm
+                                            transition-all duration-300
+                                            hover:border-sky-400/50
+                                            hover:bg-sky-400/10
+                                            hover:text-sky-400
+                                        "
+                                    >
+                                        <FaGithub size={15} />
+                                        <span className="hidden sm:inline">GitHub</span>
+                                    </a>
+                                )}
                             </div>
-                        </a>
+                        </div>
                     ))}
 
                     {/* Floating glass image preview — follows cursor */}
                     <div
                         className="
-              hidden lg:block
-              pointer-events-none
-              absolute
-              w-[320px] h-[220px]
-              rounded-2xl
-              border border-white/15
-              bg-white/[0.06]
-              backdrop-blur-xl
-              overflow-hidden
-              shadow-2xl
-              transition-opacity duration-300
-              z-20
-              p-2
-            "
+                            hidden lg:block
+                            pointer-events-none
+                            absolute
+                            w-[320px] h-[220px]
+                            rounded-2xl
+                            border border-white/15
+                            bg-white/[0.06]
+                            backdrop-blur-xl
+                            overflow-hidden
+                            shadow-2xl
+                            transition-opacity duration-300
+                            z-20
+                            p-2
+                        "
                         style={{
                             left: mousePos.x + 40,
                             top: mousePos.y - 110,
@@ -186,11 +213,11 @@ const Projects = () => {
                                 src={project.image}
                                 alt={project.title}
                                 className={`
-                  absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)]
-                  object-cover rounded-xl
-                  transition-opacity duration-300
-                  ${activeProject === project.id ? "opacity-100" : "opacity-0"}
-                `}
+                                    absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)]
+                                    object-cover rounded-xl
+                                    transition-opacity duration-300
+                                    ${activeProject === project.id ? "opacity-100" : "opacity-0"}
+                                `}
                             />
                         ))}
                     </div>
